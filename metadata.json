@@ -1,0 +1,6 @@
+{
+  "name": "MG Travels – Native Android Travel App",
+  "description": "Native Android travel application featuring AI Route Optimization, Live Trip Mode with real-time GPS navigation, AI Budget Optimizer, AI Packing Assistant with real-time weather sync, AI Travel Copilot, smart itinerary scheduling, hotels, attractions, and digital trip passes.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

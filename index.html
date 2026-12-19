@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <script>
+      // Filter out benign [vite] HMR websocket connection messages in container preview
+      (function () {
+        var origErr = console.error;
+        var origWarn = console.warn;
+        console.error = function () {
+          if (arguments.length > 0 && typeof arguments[0] === 'string' && arguments[0].indexOf('[vite]') !== -1) {
+            return;
+          }
+          return origErr.apply(console, arguments);
+        };
+        console.warn = function () {
+          if (arguments.length > 0 && typeof arguments[0] === 'string' && arguments[0].indexOf('[vite]') !== -1) {
+            return;
+          }
+          return origWarn.apply(console, arguments);
+        };
+      })();
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="MG Travels" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <title>MG Travels – Native Android Travel App</title>
+    <meta name="description" content="Native Android travel application featuring AI Route Optimization, Live Trip Mode with real-time GPS navigation, AI Budget Optimizer, AI Packing Assistant with real-time weather sync, AI Travel Copilot, smart itinerary scheduling, hotels, attractions, and digital trip passes." />
+    <meta property="og:title" content="MG Travels – Native Android Travel App" />
+    <meta property="og:description" content="Native Android travel application featuring AI Route Optimization, Live Trip Mode with real-time GPS navigation, AI Budget Optimizer, AI Packing Assistant with real-time weather sync, AI Travel Copilot, smart itinerary scheduling, hotels, attractions, and digital trip passes." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
